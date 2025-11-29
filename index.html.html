@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background-color: #0a1628;
+            color: #fff;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 2;
+            max-width: 800px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 120px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .section-content {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 2.2;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .image-container {
+            width: 100%;
+            margin: 60px 0;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin: 80px 0;
+            padding: 60px 0;
+        }
+
+        .spec-item {
+            text-align: center;
+            padding: 50px 30px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(147, 51, 234, 0.1));
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .spec-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .spec-item:hover::before {
+            left: 100%;
+        }
+
+        .spec-item:hover {
+            transform: translateY(-10px);
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        .spec-item .label {
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            opacity: 0.7;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .spec-item .value {
+            font-size: 2.2rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: #60a5fa;
+        }
+
+        .feature-list {
+            margin: 60px 0;
+        }
+
+        .feature-item {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            padding: 25px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-item:first-child {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .image-grid img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .highlight-text {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            text-align: center;
+            padding: 80px 20px;
+            line-height: 2.5;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>技術を進化させ、<br>未来へ挑戦する。</h1>
+        <p>
+            2年間の経験と挑戦が生み出した、<br>
+            革新的なロボット技術。<br>
+            失敗を恐れず、常に前進し続ける。
+        </p>
+        <div class="scroll-indicator">SCROLL</div>
+    </section>
+
+    <div class="image-container">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/..." alt="ロボット全体像">
+    </div>
+
+    <section class="section">
+        <div class="section-content">
+            <h2>Base Robot</h2>
+            <p>
+                2年目を迎え、技術力の飛躍的な向上により実現したベースロボット。<br>
+                チームの経験と知見を結集し、壊れにくく、高精度な制御を可能にする設計思想で開発されました。<br>
+                2モーターから3系統出力への拡張、カラーセンサーによる環境認識。<br>
+                すべては、確実なミッション遂行のために。
+            </p>
+
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="label">モーター出力</div>
+                    <div class="value">2個 → 3系統</div>
+                </div>
+                <div class="spec-item">
+                    <div class="label">カラーセンサー</div>
+                    <div class="value">前面・下面</div>
+                </div>
+                <div class="spec-item">
+                    <div class="label">サイズ</div>
+                    <div class="value">17×14×7 cm</div>
+                </div>
+            </div>
+
+            <div class="feature-list">
+                <div class="feature-item">カラーセンサー搭載による高精度環境認識</div>
+                <div class="feature-item">2モーターから3系統出力への拡張による多機能化</div>
+                <div class="feature-item">2年間の経験に基づく耐久性重視設計</div>
+            </div>
+
+            <div class="image-container">
+                <img src="image2.jpg" alt="ベースロボット">
+            </div>
+        </div>
+    </section>
+
+    <div class="highlight-text">
+        失敗は、成功への道標。<br>
+        挑戦こそが、進化を生む。
+    </div>
+
+    <section class="section">
+        <div class="section-content">
+            <h2>Attachment 01</h2>
+            <p>
+                ミッション１（表面清掃）・２（地図の露出）を完全攻略する革新的機構。<br>
+                約8回の試作と改良を重ね、失敗から学び続けた結果、ついに誕生した最高傑作。<br>
+                その完成度は、チームの技術力の集大成を物語っています。<br>
+                諦めずに挑戦し続けた先に、真の成功がある。
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">8回の試行錯誤を経て完成した最適設計</div>
+                <div class="feature-item">ミッション１・２の同時攻略を実現</div>
+                <div class="feature-item">チームの技術力と粘り強さの結晶</div>
+            </div>
+
+            <div class="image-grid">
+                <img src="image3.jpg" alt="アタッチメント1-1">
+                <img src="image4.jpg" alt="アタッチメント1-2">
+            </div>
+        </div>
+    </section>
+
+    <div class="highlight-text">
+        時間は有限。<br>
+        効率は、無限の可能性を生む。
+    </div>
+
+    <section class="section">
+        <div class="section-content">
+            <h2>Attachment 02</h2>
+            <p>
+                ミッション３（鉱坑の探査）・４（慎重な回収）を担当する戦略的アタッチメント。<br>
+                2つのタスクを同時並行処理することで、従来手法と比較して大幅な時間短縮を実現。<br>
+                効率性と確実性を両立した革新的なアプローチ。<br>
+                限られた時間の中で、最大の成果を。
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">デュアルタスク同時実行機構</div>
+                <div class="feature-item">ミッション３・４の効率的攻略</div>
+                <div class="feature-item">大幅な時間短縮を実現する戦略的設計</div>
+            </div>
+
+            <div class="image-grid">
+                <img src="image5.jpg" alt="アタッチメント2-1">
+                <img src="image6.jpg" alt="アタッチメント2-2">
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-content">
+            <h2>Team Strategy</h2>
+            <p>
+                アタッチメント開発においてペアシステムを採用。<br>
+                役割分担とコミュニケーションの最適化により、プログラミングを含む全工程の短期完成を実現。<br>
+                個々の力を結集し、チームとして最大の成果を生み出す。<br>
+                協働こそが、革新への最短距離。
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-item">ペアプログラミング方式の導入</div>
+                <div class="feature-item">開発期間の大幅短縮</div>
+                <div class="feature-item">ミッション攻略精度の向上</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="highlight-text">
+        技術は進化し続ける。<br>
+        私たちの挑戦に、終わりはない。
+    </div>
+</body>
+</html>
